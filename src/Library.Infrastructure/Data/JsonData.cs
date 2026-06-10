@@ -21,11 +21,14 @@ public class JsonData
     public JsonData(IConfiguration configuration)
     {
         var section = configuration.GetSection("JsonPaths");
-        _authorsPath = section["Authors"] ?? Path.Combine("Json", "Authors.json");
-        _booksPath = section["Books"] ?? Path.Combine("Json", "Books.json");
-        _bookItemsPath = section["BookItems"] ?? Path.Combine("Json", "BookItems.json");
-        _patronsPath = section["Patrons"] ?? Path.Combine("Json", "Patrons.json");
-        _loansPath = section["Loans"] ?? Path.Combine("Json", "Loans.json");
+        var baseDir = AppContext.BaseDirectory;
+        var projectDir = Path.GetFullPath(Path.Combine(baseDir, "..", "..", "..", "Library.Console"));
+        
+        _authorsPath = section["Authors"] ?? Path.Combine(projectDir, "Json", "Authors.json");
+        _booksPath = section["Books"] ?? Path.Combine(projectDir, "Json", "Books.json");
+        _bookItemsPath = section["BookItems"] ?? Path.Combine(projectDir, "Json", "BookItems.json");
+        _patronsPath = section["Patrons"] ?? Path.Combine(projectDir, "Json", "Patrons.json");
+        _loansPath = section["Loans"] ?? Path.Combine(projectDir, "Json", "Loans.json");
     }
 
     public async Task EnsureDataLoaded()

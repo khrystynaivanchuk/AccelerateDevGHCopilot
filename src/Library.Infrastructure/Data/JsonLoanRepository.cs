@@ -52,4 +52,33 @@ public class JsonLoanRepository : ILoanRepository
             await _jsonData.LoadData();
         }
     }
+
+    public async Task<Loan?> GetLoanByBookTitle(string bookTitle)
+    {
+        await _jsonData.EnsureDataLoaded();
+
+        // Search Books.json for matching title (case-insensitive)
+        var matchingBook = _jsonData.Books?.FirstOrDefault(b => 
+            b.Title.Equals(bookTitle, StringComparison.OrdinalIgnoreCase));
+
+        if (matchingBook == null)
+            return null;
+
+        // Find BookItem with matching BookId
+        var bookItem = _jsonData.BookItems?.FirstOrDefault(bi => 
+            bi.BookId == matchingBook.Id);
+
+        if (bookItem == null)
+            return null;
+
+        // Find loan for this BookItem that hasn't been returned
+        var activeLoan = _jsonData.Loans?.FirstOrDefault(l => 
+            l.BookItemId == bookItem.Id && l.ReturnDate == null);
+
+        if (activeLoan == null)
+            return null; // Book is available
+
+        // Return the active loan so we can display due date
+        return _jsonData.GetPopulatedLoan(activeLoan);
+    }
 }
