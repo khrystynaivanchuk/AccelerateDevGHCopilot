@@ -6,7 +6,7 @@ using Microsoft.Extensions.Configuration;
 var services = new ServiceCollection();
 
 var configuration = new ConfigurationBuilder()
-.SetBasePath(Directory.GetCurrentDirectory())
+.SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "src", "Library.Console"))
 .AddJsonFile("appSettings.json")
 .Build();
 
